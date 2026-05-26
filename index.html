@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instituto · Luiz Júnior</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <header class="header">
+      <p class="header-eyebrow">Luiz Júnior · Sorocaba</p>
+      <h1>Instituto</h1>
+      <p class="header-sub">Documentação de projetos institucionais</p>
+    </header>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-section="visao-geral">Visão geral</button>
+      <button class="nav-btn" data-section="projetos">Projetos</button>
+      <button class="nav-btn" data-section="registro">Novo registro</button>
+      <button class="nav-btn" data-section="insights">Insights</button>
+    </nav>
+
+    <!-- VISÃO GERAL -->
+    <section id="visao-geral" class="section active">
+      <h2 class="section-title">Onde você está</h2>
+      <p class="section-desc">Um mapa do que você está construindo. Cada entrega documentada aqui é um tijolo do seu portfólio intelectual.</p>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="total-projetos">0</div>
+          <div class="stat-label">Projetos</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="total-entregas">0</div>
+          <div class="stat-label">Entregas</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="total-insights">0</div>
+          <div class="stat-label">Insights</div>
+        </div>
+      </div>
+
+      <div class="card card-dark">
+        <div class="card-label">Por que documentar</div>
+        <p class="card-dark-text">Você está construindo algo que ninguém vê agora — mas que vai ser evidente daqui a 2 anos. O Instituto é o lugar onde esse trabalho não se perde.</p>
+      </div>
+
+      <div class="card-label mt">Como usar o Instituto</div>
+
+      <div class="guide-step">
+        <div class="guide-num">1</div>
+        <div class="guide-content">
+          <strong>Crie um projeto</strong>
+          <p>Cada iniciativa vira um projeto. Ex: "Rebranding ACSO", "Vídeo Institucional VP". Leva 2 minutos.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">2</div>
+        <div class="guide-content">
+          <strong>Registre após cada entrega</strong>
+          <p>O que havia antes, o que você decidiu, o que foi feito, o que mudou. Um parágrafo por campo já basta.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">3</div>
+        <div class="guide-content">
+          <strong>Anote insights em tempo real</strong>
+          <p>Uma frase que você percebeu numa reunião. Uma decisão que foi tomada. O aprendizado enquanto é fresco.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">4</div>
+        <div class="guide-content">
+          <strong>Revise mensalmente</strong>
+          <p>Olhe o que acumulou. É aqui que o método vai emergindo — e o portfólio se forma sozinho.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="section">
+      <h2 class="section-title">Projetos</h2>
+      <p class="section-desc">Cada projeto é uma história de transformação. Comece pelo que já está em andamento na ACSO.</p>
+      <div id="lista-projetos"></div>
+      <button class="btn-primary mt" id="btn-novo-projeto">+ Criar novo projeto</button>
+    </section>
+
+    <!-- DETALHE DO PROJETO -->
+    <section id="detalhe-projeto" class="section">
+      <button class="btn-secondary mb" id="btn-voltar-projetos">← Voltar</button>
+      <div id="detalhe-conteudo"></div>
+    </section>
+
+    <!-- NOVO PROJETO -->
+    <section id="novo-projeto" class="section">
+      <h2 class="section-title">Novo projeto</h2>
+      <p class="section-desc">Pense em projeto como um capítulo. O vídeo institucional é um projeto. A estratégia de YouTube é outro.</p>
+
+      <div class="card">
+        <label class="input-label" for="proj-nome">Nome do projeto</label>
+        <input class="input-field" id="proj-nome" type="text" placeholder="Ex: Rebranding Institucional ACSO">
+
+        <label class="input-label" for="proj-antes">Qual era a situação antes de você chegar?</label>
+        <textarea class="input-field" id="proj-antes" placeholder="Como a comunicação estava sendo feita antes? O que faltava? Qual era a percepção do público?"></textarea>
+
+        <label class="input-label" for="proj-papel">Qual é o seu papel nesse projeto?</label>
+        <textarea class="input-field" id="proj-papel" placeholder="O que você foi chamado pra fazer? Qual foi sua decisão de abordagem?"></textarea>
+
+        <label class="input-label" for="proj-status">Status atual</label>
+        <select class="input-field" id="proj-status">
+          <option value="em-andamento">Em andamento</option>
+          <option value="concluido">Concluído</option>
+          <option value="planejado">Planejado</option>
+        </select>
+
+        <button class="btn-primary" id="btn-salvar-projeto">Salvar projeto</button>
+      </div>
+    </section>
+
+    <!-- NOVO REGISTRO -->
+    <section id="registro" class="section">
+      <h2 class="section-title">Novo registro</h2>
+      <p class="section-desc">Registre uma entrega ou momento relevante. Faça isso logo após acontecer — a memória falha rápido.</p>
+
+      <div class="card">
+        <label class="input-label" for="reg-projeto">Projeto relacionado</label>
+        <select class="input-field" id="reg-projeto">
+          <option value="">— Selecione um projeto —</option>
+        </select>
+
+        <label class="input-label" for="reg-entrega">O que foi entregue ou decidido?</label>
+        <textarea class="input-field" id="reg-entrega" placeholder="Descreva o que aconteceu concretamente. Uma reunião, um vídeo publicado, uma mudança visual aprovada..."></textarea>
+
+        <label class="input-label" for="reg-decisao">Por que você fez dessa forma?</label>
+        <textarea class="input-field" id="reg-decisao" placeholder="Qual foi o raciocínio por trás? Por que esse tom, esse formato, essa abordagem?"></textarea>
+
+        <label class="input-label" for="reg-resultado">O que mudou depois?</label>
+        <textarea class="input-field" id="reg-resultado" placeholder="Reação da diretoria, feedback recebido, o que foi diferente antes e depois..."></textarea>
+
+        <button class="btn-primary" id="btn-salvar-registro">Salvar registro</button>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="insights" class="section">
+      <h2 class="section-title">Insights</h2>
+      <p class="section-desc">Frases, percepções, aprendizados. O que você observou numa reunião. O que o ambiente te ensinou.</p>
+
+      <div class="card mb">
+        <label class="input-label" for="insight-texto">Anote um insight agora</label>
+        <textarea class="input-field" id="insight-texto" placeholder="Uma frase que surgiu. Uma percepção que não pode se perder. Uma conexão que você fez..."></textarea>
+        <button class="btn-primary" id="btn-salvar-insight">Registrar insight</button>
+      </div>
+
+      <div id="lista-insights"></div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
